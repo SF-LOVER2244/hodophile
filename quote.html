@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>Sweet Nicknames Just for You!</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: #fff0f5;
+            color: #333;
+            text-align: center;
+            padding: 50px;
+        }
+        h1 {
+            color: #d63384;
+        }
+        ul {
+            list-style-type: none;
+            padding: 0;
+            max-width: 400px;
+            margin: 20px auto;
+        }
+        li {
+            margin: 10px 0;
+            font-size: 18px;
+            color: #e75480;
+            font-style: italic;
+            font-weight: bold; /* Make the text bold */
+            text-align: left;
+            border-bottom: 1px solid #f0a9c9;
+            padding-bottom: 6px;
+        }
+        form {
+            margin-top: 30px;
+        }
+        input[type="text"] {
+            padding: 8px;
+            width: 250px;
+            font-size: 16px;
+            border: 2px solid #d63384;
+            border-radius: 4px;
+        }
+        button {
+            padding: 9px 15px;
+            font-size: 16px;
+            background-color: #d63384;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-left: 8px;
+            transition: background-color 0.3s;
+        }
+        button:hover {
+            background-color: #a0275d;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Sweet Nicknames for My Love 💕</h1>
+    <p>Here are some cute nicknames — add your own too!</p>
+
+    <ul id="nicknameList"></ul>
+
+    <form id="nicknameForm">
+        <input type="text" id="newNickname" placeholder="Type your own cute nickname..." required />
+        <button type="submit">Add Nickname</button>
+    </form>
+
+    <script>
+        const nicknames = [
+            "You had me at hello 💕",
+            "You're my favorite notification 🥰",
+            "Dondakai bendakai nuvve na gundekai",
+            "Every moment with you is my favorite ❤️",
+            "You're the reason I smile without a reason 😊",
+            "If I could rearrange the alphabet, I'd put U and I together 💖",
+            "You make my heart skip a beat 💓",
+            "Love is not finding someone to live with, it's finding someone you can't live without 💑"
+        ];
+
+        const list = document.getElementById("nicknameList");
+        const form = document.getElementById("nicknameForm");
+        const input = document.getElementById("newNickname");
+
+        // Function to display all nicknames
+        function displayNicknames() {
+            list.innerHTML = ""; // Clear existing nicknames
+            nicknames.forEach(name => {
+                const li = document.createElement("li");
+                li.textContent = name;
+                list.appendChild(li);
+            });
+        }
+
+        // Initial display
+        displayNicknames();
+
+        // Handle form submission
+        form.addEventListener("submit", (e) => {
+            e.preventDefault();
+            const newNickname = input.value.trim();
+            if(newNickname !== "") {
+                nicknames.push(newNickname);
+                displayNicknames();
+                input.value = "";
+            }
+        });
+    </script>
+
+</body>
+</html>

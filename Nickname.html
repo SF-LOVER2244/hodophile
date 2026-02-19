@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Our Cute Nicknames 💕</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(to right, #ffe6ff, #f0e6ff);
+      text-align: center;
+      padding: 60px;
+      color: #552255;
+    }
+
+    h1 {
+      color: #cc33cc;
+    }
+
+    label {
+      font-size: 1.2em;
+    }
+
+    input {
+      padding: 10px;
+      width: 60%;
+      font-size: 1em;
+      border: 1px solid #cc99cc;
+      border-radius: 8px;
+      margin: 10px 0;
+      background-color: #fdf5f9;
+    }
+
+    input[readonly] {
+      background-color: #f9e6f3;
+      color: #666;
+    }
+
+    .btn {
+      background-color: #cc66cc;
+      color: white;
+      padding: 12px 24px;
+      font-size: 1em;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background-color 0.3s;
+      margin-top: 20px;
+    }
+
+    .btn:hover {
+      background-color: #b300b3;
+    }
+
+    .container {
+      max-width: 700px;
+      margin: auto;
+      background-color: #fff0f5;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.1);
+    }
+
+    .note {
+      font-size: 0.95em;
+      color: #777;
+    }
+  </style>
+</head>
+<body>
+  <h1>Our Nicknames 🧸💕</h1>
+  <div class="container">
+    <form id="nicknameForm">
+      <label>I call you: 💖</label><br>
+      <input type="text" value="My Hatti 💘" readonly><br>
+      <input type="text" value="My Darling 💞" readonly><br>
+      <input type="text" value="Wastuuu 😘" readonly><br>
+      <input type="text" value="Saddist 💝" readonly><br>
+      <input type="text" value="Oyyy 😍" readonly><br>
+      <input type="text" value="Sir ji 🙈" readonly><br>
+      <input type="text" value="Ghadda 😻" readonly><br>
+      <input type="text" value="Partner 🥰" readonly><br>
+      <input type="text" value="Mastikhor 💓" readonly><br>
+      <input type="text" value="Mondikhor 💘" readonly><br>
+      <input type="text" value="My Hubby 💘" readonly><br><br>
+
+      <label>You call me: 🐰</label><br>
+      <input type="text" class="nicknameInput" placeholder="Enter a nickname for me"><br>
+      <input type="text" class="nicknameInput" placeholder="Enter a nickname for me"><br>
+      <input type="text" class="nicknameInput" placeholder="Enter a nickname for me"><br>
+      <input type="text" class="nicknameInput" placeholder="Enter a nickname for me"><br>
+      <input type="text" class="nicknameInput" placeholder="Enter a nickname for me"><br>
+
+      
+    </form>
+    <p class="note">These names are forever yours and mine 🙈</p>
+  </div>
+
+  <script>
+    document.getElementById('nicknameForm').addEventListener('submit', function(event) {
+      event.preventDefault();
+
+      const nicknameInputs = document.querySelectorAll('.nicknameInput');
+      const nicknames = [];
+
+      nicknameInputs.forEach(input => {
+        const value = input.value.trim();
+        if (value) {
+          nicknames.push(value);
+        }
+      });
+
+      if (nicknames.length === 0) {
+        alert("Please enter at least one nickname 🥺");
+        return;
+      }
+
+      // Save nicknames to localStorage
+      localStorage.setItem("nicknameForHer", nicknames.join(", "));
+      localStorage.setItem("nicknameForHim", "My Hatti 💘");
+
+      // Redirect to reply page
+      window.location.href = "reply.html";
+    });
+
+    
+
+  </script>
+</body>
+</html>

@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Counting Down to Our Forever 💍</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(to right, #ffe6f0, #fff0f5);
+      color: #b30059;
+      text-align: center;
+      padding: 50px 20px;
+      overflow: hidden;
+    }
+
+    h1 {
+      font-size: 3em;
+      margin-bottom: 10px;
+    }
+
+    p {
+      font-size: 1.4em;
+      margin-bottom: 30px;
+      max-width: 700px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    #countdown {
+      font-size: 2em;
+      font-weight: bold;
+      color: #e60073;
+      margin-top: 20px;
+    }
+
+    .hearts {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: -1;
+    }
+
+    .heart {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  background-color: red; /* changed from pink to red */
+  transform: rotate(45deg);
+  animation: float 10s linear infinite;
+}
+
+.heart::before,
+.heart::after {
+  content: '';
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  background-color: red; /* changed from pink to red */
+  border-radius: 50%;
+}
+
+
+    .heart::before {
+      top: -10px;
+      left: 0;
+    }
+
+    .heart::after {
+      left: -10px;
+      top: 0;
+    }
+
+    @keyframes float {
+      0% {
+        transform: translateY(100vh) rotate(45deg);
+        opacity: 0;
+      }
+      50% {
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(-10vh) rotate(45deg);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Can't Wait to Marry You 💍</h1>
+  <p>Every moment brings me closer to the day I get to call you mine forever. I count down not just the days, but the heartbeats until I say "I do" to you. 💖</p>
+
+  <div id="countdown"></div>
+
+  <div class="hearts">
+    <!-- Create random hearts -->
+    <script>
+      for (let i = 0; i < 20; i++) {
+        let heart = document.createElement('div');
+        heart.className = 'heart';
+        heart.style.left = Math.random() * 100 + 'vw';
+        heart.style.animationDuration = (Math.random() * 5 + 5) + 's';
+        heart.style.opacity = Math.random();
+        document.querySelector('.hearts').appendChild(heart);
+      }
+    </script>
+  </div>
+
+  <script>
+    // Set your wedding date here
+   
+  // Set wedding date to exactly 5 years from today
+  const today = new Date();
+  const weddingDate = new Date(today.getFullYear() + 5, today.getMonth(), today.getDate()).getTime();
+
+  function updateCountdown() {
+    const now = new Date().getTime();
+    const distance = weddingDate - now;
+
+    if (distance <= 0) {
+      document.getElementById("countdown").innerHTML = "💖 We're Married! 💖";
+      return;
+    }
+
+    const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+    const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+    const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+    document.getElementById("countdown").innerHTML = 
+      `⏳ ${days}d ${hours}h ${minutes}m ${seconds}s until our big day!`;
+  }
+
+  updateCountdown(); // initial call
+  setInterval(updateCountdown, 1000); // update every second
+</script>
+
+
+</body>
+</html>
